@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angie Yan | Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 90px 24px 40px;
+      color: #111;
+      font-family: "Caveat", cursive;
+    }
+
+    /* Background slideshow */
+    .background-slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .background-image {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .home-link,
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .home-link {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      color: #111;
+      font-size: 2rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 3px solid currentColor;
+    }
+
+    main {
+      width: min(820px, 92%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    h1 {
+      display: inline-block;
+      margin: 0 0 34px;
+      padding: 12px 40px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+      font-size: clamp(5rem, 15vw, 9rem);
+      font-weight: 700;
+      line-height: 0.78;
+      letter-spacing: 0.02em;
+    }
+
+    .intro-text {
+      width: 100%;
+      height: 460px;
+      overflow-y: auto;
+      margin: 0 auto;
+      padding: 24px 30px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    .typing-cursor::after {
+      content: "|";
+      margin-left: 2px;
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .arrow {
+      margin: 18px 0;
+      font-size: 4rem;
+      line-height: 1;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .start-button {
+      display: inline-block;
+      padding: 8px 30px 12px;
+      border: 2px solid #111;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111;
+      font-size: 2.2rem;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .start-button:hover,
+    .start-button:focus {
+      background: #111;
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 80px 16px 32px;
+      }
+
+      .home-link {
+        top: 18px;
+        right: 20px;
+      }
+
+      h1 {
+        margin-bottom: 28px;
+        padding: 12px 30px 18px;
+      }
+
+      .intro-text {
+        height: 620px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background-slideshow" aria-hidden="true">
+    <div class="background-image" id="backgroundA"></div>
+    <div class="background-image" id="backgroundB"></div>
+  </div>
+
+  <a class="home-link" href="intro.html">HOME</a>
+
+  <main>
+    <h1>ANGIE<br>YAN</h1>
+
+    <p class="intro-text">
+      <span id="typed-blurb"></span><span class="typing-cursor" id="typing-cursor" aria-hidden="true"></span>
+    </p>
+
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <a class="start-button" href="index.html">Enter my world</a>
+  </main>
+
+  <script>
+    const backgrounds = [
+      "background 1.jpg",
+      "background 2.jpg",
+      "background 3.jpg",
+      "background 4.jpg",
+      "background 5.jpg"
+    ];
+
+    const layers = [
+      document.getElementById("backgroundA"),
+      document.getElementById("backgroundB")
+    ];
+
+    // Preload the background images for smoother transitions.
+    backgrounds.forEach((file) => {
+      const image = new Image();
+      image.src = file;
+    });
+
+    let imageIndex = 0;
+    let visibleLayer = 0;
+
+    layers[visibleLayer].style.backgroundImage =
+      `url("${backgrounds[imageIndex]}")`;
+    layers[visibleLayer].style.opacity = "1";
+
+    // Show the next image every 8 seconds and crossfade between them.
+    setInterval(() => {
+      const nextLayer = 1 - visibleLayer;
+      imageIndex = (imageIndex + 1) % backgrounds.length;
+
+      layers[nextLayer].style.backgroundImage =
+        `url("${backgrounds[imageIndex]}")`;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          layers[nextLayer].style.opacity = "1";
+          layers[visibleLayer].style.opacity = "0";
+          visibleLayer = nextLayer;
+        });
+      });
+    }, 8000);
+
+    // Type the blurb at a slightly slower pace.
+    const blurb =
+      "Life is an artistic observatory of the everyday. The pondered, examined mundane is both self-explanatory and inexplicable, and serves as a spring of inspiration for my works. Memories are its product, dreams are its manifestation, and imagination is its embossment. As a painter and printmaker, I am rooted in the philosophy of the mundane, and I create from the exploration of its possibilities.";
+
+    const typedBlurb = document.getElementById("typed-blurb");
+    const cursor = document.getElementById("typing-cursor");
+    let characterIndex = 0;
+
+    const typingTimer = setInterval(() => {
+      typedBlurb.textContent += blurb[characterIndex];
+      characterIndex++;
+
+      if (characterIndex >= blurb.length) {
+        clearInterval(typingTimer);
+        cursor.style.display = "none";
+      }
+    }, 65);
+  </script>
+</body>
+</html>

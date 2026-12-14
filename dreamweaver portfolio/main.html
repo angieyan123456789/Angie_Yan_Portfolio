@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angie Yan | Artwork</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 7vh 4vw 24px;
+      color: #111;
+      font-family: "Caveat", cursive;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .interactive-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    #colorBackground,
+    #bwCanvas,
+    .background-wash {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #colorBackground {
+      object-fit: cover;
+    }
+
+    #bwCanvas {
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .background-wash {
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+    }
+
+    .home-link,
+    nav,
+    footer {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.76);
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .home-link {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      padding: 3px 16px 7px;
+      color: #111;
+      font-size: 2rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .home-link:hover,
+    .home-link:focus {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    nav {
+      align-self: flex-start;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px 24px;
+    }
+
+    .category {
+      min-height: 1em;
+      color: inherit;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .cyanotypes {
+      font-size: clamp(3.6rem, 8.5vw, 5.8rem);
+    }
+
+    .paintings {
+      font-size: clamp(3.2rem, 7vw, 4.8rem);
+    }
+
+    .prints {
+      margin-top: -4px;
+      margin-left: 12px;
+      font-size: clamp(2.8rem, 5.4vw, 3.8rem);
+    }
+
+    .category:hover,
+    .category:focus {
+      text-decoration: underline;
+      text-underline-offset: 8px;
+    }
+
+    .typing::after {
+      content: "|";
+      margin-left: 2px;
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    footer {
+      align-self: flex-start;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      margin-top: auto;
+      padding: 8px 18px 12px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    /* Footer and social links sit side by side */
+    .footer-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: auto;
+    }
+
+    .footer-row footer {
+      margin-top: 0;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .social-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .home-link {
+        top: 18px;
+        right: 20px;
+      }
+
+      nav {
+        padding: 14px 18px;
+      }
+
+      .footer-row footer {
+        gap: 8px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="interactive-background" aria-hidden="true">
+    <img id="colorBackground" src="" alt="">
+    <canvas id="bwCanvas"></canvas>
+    <div class="background-wash"></div>
+  </div>
+
+  <a class="home-link" href="index.html">HOME</a>
+
+  <nav aria-label="Artwork categories">
+    <a class="category cyanotypes" href="cyanotype.html" aria-label="Cyanotypes">
+      <span class="typed-category"></span>
+    </a>
+
+    <a class="category paintings" href="paintings.html" aria-label="Paintings">
+      <span class="typed-category"></span>
+    </a>
+
+    <a class="category prints" href="prints.html" aria-label="Prints">
+      <span class="typed-category"></span>
+    </a>
+  </nav>
+
+  <div class="footer-row">
+    <footer>
+      <span>@ Angie Yan</span>
+      <span>Painter</span>
+      <span>2026</span>
+    </footer>
+
+    <div class="social-links">
+      <a href="https://www.instagram.com/angyan_art?bqrl=MW04bnQzNWhycWJsdQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">@angyan_art</a>
+      <span>/</span>
+      <a href="mailto:ayan02@risd.edu">ayan02@risd.edu</a>
+    </div>
+  </div>
+
+  <script>
+    const backgroundSets = [
+      {
+        color: "indexback 1.jpg",
+        blackAndWhite: "indexback 2.jpg"
+      },
+      {
+        color: "indexback 3.jpg",
+        blackAndWhite: "indexback 4.jpg"
+      },
+      {
+        color: "indexback 5.jpg",
+        blackAndWhite: "indexback 6.jpg"
+      }
+    ];
+
+    const colorBackground = document.getElementById("colorBackground");
+    const canvas = document.getElementById("bwCanvas");
+    const context = canvas.getContext("2d");
+
+    let currentSetIndex = 0;
+    let blackAndWhiteImage = new Image();
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+    let pixelRatio = 1;
+    let lastEraseTime = 0;
+    let lastPointerPosition = null;
+    let imageLoadNumber = 0;
+
+    function drawImageToCover(image, alpha = 1) {
+      if (!image.complete || !image.naturalWidth) return;
+
+      const scale = Math.max(
+        canvasWidth / image.naturalWidth,
+        canvasHeight / image.naturalHeight
+      );
+
+      const drawnWidth = image.naturalWidth * scale;
+      const drawnHeight = image.naturalHeight * scale;
+      const x = (canvasWidth - drawnWidth) / 2;
+      const y = (canvasHeight - drawnHeight) / 2;
+
+      context.save();
+      context.globalCompositeOperation = "source-over";
+      context.globalAlpha = alpha;
+      context.filter = "grayscale(100%)";
+      context.drawImage(image, x, y, drawnWidth, drawnHeight);
+      context.restore();
+    }
+
+    function resizeCanvas() {
+      pixelRatio = window.devicePixelRatio || 1;
+      canvasWidth = window.innerWidth;
+      canvasHeight = window.innerHeight;
+
+      canvas.width = Math.round(canvasWidth * pixelRatio);
+      canvas.height = Math.round(canvasHeight * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      context.clearRect(0, 0, canvasWidth, canvasHeight);
+      drawImageToCover(blackAndWhiteImage);
+    }
+
+    function loadBackgroundSet(index) {
+      currentSetIndex = index;
+      lastPointerPosition = null;
+
+      const thisLoadNumber = ++imageLoadNumber;
+      const selectedSet = backgroundSets[index];
+
+      colorBackground.src = selectedSet.color;
+
+      const newBlackAndWhiteImage = new Image();
+
+      newBlackAndWhiteImage.onload = () => {
+        if (thisLoadNumber !== imageLoadNumber) return;
+
+        blackAndWhiteImage = newBlackAndWhiteImage;
+        lastEraseTime = performance.now();
+        resizeCanvas();
+      };
+
+      newBlackAndWhiteImage.src = selectedSet.blackAndWhite;
+
+      // Clear erase marks from the previous set while the next one loads.
+      context.clearRect(0, 0, canvasWidth, canvasHeight);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    // Clicking anywhere except a link advances to the next image set.
+    document.addEventListener("click", event => {
+      if (event.target.closest("a")) return;
+
+      const nextSetIndex =
+        (currentSetIndex + 1) % backgroundSets.length;
+
+      loadBackgroundSet(nextSetIndex);
+    });
+
+    // Small, textured brush marks erase the black-and-white layer.
+    function stampBrush(x, y) {
+      context.save();
+      context.globalCompositeOperation = "destination-out";
+
+      const softEdge = context.createRadialGradient(x, y, 1, x, y, 16);
+      softEdge.addColorStop(0, "rgba(0, 0, 0, 0.65)");
+      softEdge.addColorStop(0.65, "rgba(0, 0, 0, 0.28)");
+      softEdge.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+      context.fillStyle = softEdge;
+      context.beginPath();
+      context.arc(x, y, 16, 0, Math.PI * 2);
+      context.fill();
+
+      for (let i = 0; i < 14; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 13;
+        const dabX = x + Math.cos(angle) * distance;
+        const dabY = y + Math.sin(angle) * distance;
+        const size = 1 + Math.random() * 2;
+
+        context.globalAlpha = 0.18 + Math.random() * 0.28;
+        context.fillStyle = "#000";
+        context.beginPath();
+        context.ellipse(dabX, dabY, size * 1.5, size, angle, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      context.restore();
+      lastEraseTime = performance.now();
+    }
+
+    function eraseStroke(x, y) {
+      if (!lastPointerPosition) {
+        stampBrush(x, y);
+        lastPointerPosition = { x, y };
+        return;
+      }
+
+      const startX = lastPointerPosition.x;
+      const startY = lastPointerPosition.y;
+      const distance = Math.hypot(x - startX, y - startY);
+      const steps = Math.max(1, Math.ceil(distance / 5));
+
+      for (let i = 1; i <= steps; i++) {
+        const amount = i / steps;
+        stampBrush(
+          startX + (x - startX) * amount,
+          startY + (y - startY) * amount
+        );
+      }
+
+      lastPointerPosition = { x, y };
+    }
+
+    window.addEventListener("pointermove", event => {
+      eraseStroke(event.clientX, event.clientY);
+    });
+
+    window.addEventListener("pointerdown", event => {
+      eraseStroke(event.clientX, event.clientY);
+    });
+
+    window.addEventListener("pointerup", () => {
+      lastPointerPosition = null;
+    });
+
+    window.addEventListener("pointercancel", () => {
+      lastPointerPosition = null;
+    });
+
+    // Fade the black-and-white layer back in after the cursor moves away.
+    function fadeBackToBlackAndWhite() {
+      if (performance.now() - lastEraseTime > 250) {
+        drawImageToCover(blackAndWhiteImage, 0.012);
+      }
+
+      requestAnimationFrame(fadeBackToBlackAndWhite);
+    }
+
+    fadeBackToBlackAndWhite();
+
+    // Type the category links in order: Cyanotypes, Paintings, then Prints.
+    const categories = [
+      { text: "Cyanotypes", link: document.querySelector(".cyanotypes") },
+      { text: "Paintings", link: document.querySelector(".paintings") },
+      { text: "Prints", link: document.querySelector(".prints") }
+    ];
+
+    function typeCategory(category) {
+      return new Promise(resolve => {
+        const textSpan = category.link.querySelector(".typed-category");
+        let index = 0;
+
+        category.link.classList.add("typing");
+
+        const timer = setInterval(() => {
+          textSpan.textContent += category.text[index];
+          index++;
+
+          if (index >= category.text.length) {
+            clearInterval(timer);
+            category.link.classList.remove("typing");
+            resolve();
+          }
+        }, 110);
+      });
+    }
+
+    async function typeCategoriesInOrder() {
+      for (const category of categories) {
+        await typeCategory(category);
+      }
+    }
+
+    loadBackgroundSet(0);
+    typeCategoriesInOrder();
+  </script>
+</body>
+</html>
